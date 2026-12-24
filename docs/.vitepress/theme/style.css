@@ -1,0 +1,55 @@
+/* Colours of www.webrobot.eu */
+:root {
+  --wr-navy: #151b74;
+  --wr-orange: #b85f0c;
+  --vp-font-family-base: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --vp-font-family-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --vp-c-brand-1: #3a5ed6;
+  --vp-c-brand-2: #2f4fc0;
+  --vp-c-brand-3: #3a5ed6;
+  --vp-c-brand-soft: rgba(58, 94, 214, 0.12);
+  --vp-c-text-1: #1f2430;
+  --vp-c-text-2: #5b637a;
+  --vp-c-bg-alt: #f3f5fc;
+  --vp-c-bg-soft: #f3f5fc;
+  --vp-c-divider: #e3e6f3;
+  --vp-c-gutter: #e3e6f3;
+  --vp-home-hero-name-color: var(--wr-navy);
+}
+.dark {
+  --wr-orange: #f0a04b;
+  --vp-c-bg: #10141c;
+  --vp-c-bg-alt: #141a23;
+  --vp-c-bg-elv: #1a2130;
+  --vp-c-bg-soft: #1a2130;
+  --vp-c-divider: #2a3346;
+  --vp-c-gutter: #0b0e14;
+  --vp-c-brand-1: #9db2ff;
+  --vp-c-brand-2: #b7c6ff;
+  --vp-c-brand-3: #3a5ed6;
+  --vp-c-brand-soft: rgba(157, 178, 255, 0.16);
+  --vp-c-text-1: #e8ebf3;
+  --vp-c-text-2: #a9b1c5;
+  --vp-home-hero-name-color: #ffffff;
+}
+.VPNavBarTitle .logo, .VPNavBarTitle img { border-radius: 6px; }
+.VPSidebarItem.level-0 > .item > .text {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wr-orange);
+}
+.vp-doc h1 { letter-spacing: -0.01em; }
+.vp-doc table { display: table; width: 100%; }
+@media (max-width: 767px) { .vp-doc table { display: block; overflow-x: auto; } }
+
+.VPHome .VPHero .name { font-size: 40px; line-height: 1.15; }
+.VPHome .VPHero .text { font-size: 28px; line-height: 1.25; }
+@media (min-width: 640px) {
+  .VPHome .VPHero .name { font-size: 48px; }
+  .VPHome .VPHero .text { font-size: 32px; }
+}
+.VPHome .VPHero .main { max-width: 760px; }
+
+.api-page .VPDoc, .api-page .VPContent { padding: 0 !important; }
+.api-frame { display: block; width: 100%; height: calc(100vh - var(--vp-nav-height)); border: 0; }

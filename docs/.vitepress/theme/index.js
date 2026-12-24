@@ -1,0 +1,8 @@
+import DefaultTheme from 'vitepress/theme-without-fonts'
+import ApiReference from './ApiReference.vue'
+import './style.css'
+
+export default {
+  extends: DefaultTheme,
+  enhanceApp({ app }) { app.component('ApiReference', ApiReference) },
+}

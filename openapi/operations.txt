@@ -1,0 +1,213 @@
+# Allowlist of the operations published in the API reference. Everything not listed here stays out.
+# "# Tag: description" opens a group; then: METHOD /path | summary | minimum role (optional).
+# Paths are relative to /webrobot/api.
+
+@ Account: The caller, API keys, users and invitations.
+GET /auth/me | Get the user, organization and role behind the key
+GET /auth/api-keys | List the API keys of the organization
+POST /auth/api-keys | Create an API key (the secret is returned once) | admin
+DELETE /auth/api-keys/{key_id} | Revoke an API key | admin
+GET /auth/roles | List the roles that can be assigned
+GET /auth/users | List the users of the organization | admin
+GET /auth/users/{id} | Get a user | admin
+PUT /auth/users/{id} | Update a user | admin
+DELETE /auth/users/{id} | Delete a user | admin
+GET /auth/user-invites | List invitations | admin
+POST /auth/user-invites | Invite a user by email | admin
+GET /auth/user-invites/{id} | Get an invitation | admin
+DELETE /auth/user-invites/{id} | Withdraw an invitation | admin
+POST /auth/user-invites/{id}/resend | Send an invitation again | admin
+
+@ Projects: Projects group jobs, their schedule and the people assigned to them.
+GET /projects | List projects
+POST /projects | Create a project | developer
+GET /projects/id/{projectId} | Get a project
+PUT /projects/id/{projectId} | Update a project | developer
+DELETE /projects/id/{projectId} | Delete a project | admin
+GET /projects/{projectName} | Get a project by name
+GET /projects/id/{projectId}/schedule | Get the project schedule
+PUT /projects/id/{projectId}/schedule | Set the project schedule (cron, time zone, job) | developer
+GET /projects/id/{projectId}/metrics | Get project metrics
+GET /projects/id/{projectId}/assignees | List the users assigned to a project
+POST /projects/id/{projectId}/assignees | Assign a user to a project | admin
+DELETE /projects/id/{projectId}/assignees/{userId} | Remove a user from a project | admin
+
+@ Jobs: A job runs one pipeline, optionally on an input dataset.
+GET /jobs | List jobs across projects
+GET /jobs/{jobId} | Get a job by id
+GET /projects/id/{projectId}/jobs | List the jobs of a project
+POST /projects/id/{projectId}/jobs | Create a job | developer
+GET /projects/id/{projectId}/jobs/{jobId} | Get a job
+PUT /projects/id/{projectId}/jobs/{jobId} | Update a job | developer
+DELETE /projects/id/{projectId}/jobs/{jobId} | Delete a job | admin
+POST /projects/id/{projectId}/jobs/{jobId}/execute | Run a job; returns the execution id | developer
+POST /projects/id/{projectId}/jobs/{jobId}/stop | Stop every active execution of a job | developer
+GET /projects/id/{projectId}/jobs/{jobId}/executions/{executionId}/status | Get the status of an execution
+GET /projects/id/{projectId}/jobs/{jobId}/executions/{executionId}/wait | Wait up to 45 seconds for an execution to end
+GET /projects/id/{projectId}/jobs/{jobId}/executions/{executionId}/logs | Read the logs of an execution
+DELETE /projects/id/{projectId}/jobs/{jobId}/executions/{executionId} | Cancel one execution | developer
+GET /projects/id/{projectId}/jobs/{jobId}/logs | Read the logs of the latest execution
+GET /projects/id/{projectId}/jobs/{jobId}/metrics | Get job metrics
+GET /projects/id/{projectId}/jobs/{jobId}/latest-output | Get the latest successful output of a job
+GET /projects/latest-output | Get the latest successful output of a pipeline by name
+GET /projects/id/{projectId}/jobs/{jobId}/tasks | List the tasks (runs) of a job
+GET /projects/id/{projectId}/jobs/{jobId}/tasks/{taskId} | Get a task
+GET /projects/id/{projectId}/jobs/{jobId}/tasks/{taskId}/status | Get the status of a task
+GET /projects/id/{projectId}/jobs/{jobId}/tasks/{taskId}/metrics | Get task metrics
+GET /tasks | List tasks across jobs
+GET /tasks/{taskId} | Get a task by id
+
+@ Pipelines: A saved pipeline is stored as an agent (pipelineYaml) inside a category.
+GET /categories | List categories
+POST /categories | Create a category | developer
+GET /categories/id/{categoryId} | Get a category
+PUT /categories/id/{categoryId} | Update a category | developer
+DELETE /categories/id/{categoryId} | Delete a category | admin
+GET /agents | List saved pipelines across categories
+POST /agents | Save a pipeline | developer
+GET /agents/{categoryId} | List the pipelines of a category
+GET /agents/id/{agentId} | Get a pipeline by id
+GET /agents/{categoryId}/{agentId} | Get a pipeline of a category
+PUT /agents/{categoryId}/{agentId} | Update a pipeline | developer
+DELETE /agents/{agentId} | Delete a pipeline | admin
+GET /agents/{categoryId}/name/{agentName} | Get a pipeline by name
+GET /agents/{agentId}/pipeline-yaml | Get the resolved pipeline YAML
+POST /agents/{agentId}/copy | Copy a pipeline | developer
+GET /agents/{agentId}/agentic-profile | Get the agent profile linked to a pipeline
+PUT /agents/{agentId}/agentic-profile | Link an agent profile to a pipeline | developer
+
+@ Manifest and stages: Declarative apply, the stage catalogue and the source catalogue.
+POST /manifest/validate | Dry-run a manifest without saving anything
+POST /manifest/apply | Create or update the resources of a manifest | developer
+GET /manifest/stages | Search the stage catalogue
+GET /manifest/stages/{name} | Get the arguments and an example of one stage
+GET /catalog/stages | List the stages enabled for the organization
+GET /catalog/sources | Search the catalogue of data sources
+GET /catalog/sources/facets | List the filters of the source catalogue
+GET /catalog/templates | List pipeline templates
+
+@ Datasets: Uploaded inputs and job outputs, queryable with SQL.
+GET /datasets | List datasets
+POST /datasets | Register a dataset | developer
+POST /datasets/upload | Upload a file as a dataset (multipart) | developer
+POST /datasets/upload-json | Upload a CSV as JSON text or base64 | developer
+GET /datasets/{datasetId} | Get a dataset
+PUT /datasets/{datasetId} | Update a dataset | developer
+DELETE /datasets/{datasetId} | Delete a dataset | admin
+GET /datasets/{datasetId}/fields | List the columns of a dataset
+POST /datasets/{datasetId}/index | Index a dataset for SQL | developer
+POST /datasets/query | Run a read-only SQL query on your datasets
+POST /datasets/query/task/{taskId} | Run a read-only SQL query on the output of a run
+GET /datasets/query/task/{taskId}/info | Get the output table and columns of a run
+GET /datasets/query/by-dataset/{datasetId}/task | Find the run that produced a dataset
+GET /datasets/query/tables | List queryable tables
+GET /datasets/query/columns | List the columns of a table
+
+@ Python extensions: Inline Python functions used as pipeline stages.
+GET /python-extensions/supported-types | List the supported extension types
+POST /python-extensions/validate | Validate a Python extension
+POST /python-extensions/process-yaml | Process the python_extensions block of a pipeline | developer
+
+@ Agent profiles: The definition of an agent or of a team of agents.
+GET /agentic/profiles | List agent profiles
+POST /agentic/profiles | Create an agent profile | developer
+GET /agentic/profiles/{id} | Get an agent profile
+PUT /agentic/profiles/{id} | Update an agent profile (saves a new version) | developer
+DELETE /agentic/profiles/{id} | Delete an agent profile | developer
+GET /agentic/profiles/{id}/versions | List earlier versions of a profile | developer
+GET /agentic/profiles/{id}/agents | List the pipelines linked to a profile | developer
+GET /agentic/profile-draft | Get the draft proposed in Agent Studio
+PUT /agentic/profile-draft | Propose a draft in Agent Studio
+DELETE /agentic/profile-draft | Discard the draft
+GET /agentic/mcp-servers | List the MCP servers of the organization
+POST /agentic/mcp-servers | Register an MCP server | developer
+GET /agentic/mcp-servers/{id} | Get an MCP server
+PUT /agentic/mcp-servers/{id} | Update an MCP server | developer
+DELETE /agentic/mcp-servers/{id} | Delete an MCP server | developer
+POST /agentic/mcp-servers/{id}/call | Call one tool of an MCP server | developer
+
+@ Agent runs: Start, follow, schedule and trigger agents; human approval.
+POST /agentic/start | Run an agent profile; returns the execution id | developer
+GET /agentic/executions | List recent runs
+GET /agentic/{eid} | Get the status and result of a run
+GET /agentic/{eid}/logs | Read the transcript of a run
+DELETE /agentic/{eid} | Cancel a run | developer
+GET /agentic/schedules | List schedules | admin
+POST /agentic/schedule | Create or update a schedule (cron, UTC) | admin
+DELETE /agentic/schedule/{name} | Delete a schedule | admin
+POST /agentic/schedule/{name}/pause | Pause a schedule | admin
+POST /agentic/schedule/{name}/resume | Resume a schedule | admin
+GET /agentic/triggers | List webhook triggers | admin
+POST /agentic/triggers | Create a webhook trigger (the token is returned once) | admin
+DELETE /agentic/triggers/{id} | Revoke a webhook trigger | admin
+POST /agentic/trigger | Start a run with a trigger token | token
+POST /hitl/ask | Ask a person a question on the organization's channel | developer
+POST /hitl/{id}/await | Wait for the answer to a question | developer
+
+@ Knowledge: Document indexes that ground agents and pipelines.
+GET /rag/status | Get the status of the knowledge service
+POST /rag/index | Create an index | developer
+POST /rag/ingest | Add a document to an index (multipart) | developer
+POST /rag/query | Search an index
+
+@ Models: The LLM gateway, fine-tuning and direct inference.
+POST /llm-broker/v1/chat/completions | Chat completions, OpenAI-compatible | gateway
+GET /llm-broker/v1/models | List the models a gateway token can use | gateway
+POST /llm-gateway/token | Create a gateway token for an OpenAI-compatible client | developer
+GET /llm-gateway/deployments | List the open-weight models being served
+POST /llm-gateway/deployments | Serve an open-weight model on a GPU (spends money) | developer
+DELETE /llm-gateway/deployments/{executionId} | Stop serving a model | developer
+GET /llm-gateway/usage | Get gateway tokens and serving cost
+GET /llm/providers | List the model providers configured for the organization
+POST /llm/infer | Run one prompt on a configured provider
+GET /fine-tuning | List fine-tuning jobs
+GET /fine-tuning/{id} | Get the state and metrics of a fine-tuning job
+POST /fine-tuning/{id}/start | Start a registered fine-tuning job (spends money) | developer
+POST /fine-tuning/{id}/cancel | Cancel a fine-tuning job | developer
+
+@ Apps: Apps built with the App Builder.
+GET /vertical-apps | List the apps of the organization
+GET /vertical-apps/{slug} | Get an app
+PUT /vertical-apps/{slug}/draft | Save the draft of an app | developer
+POST /vertical-apps/{slug}/publish | Publish an app | developer
+DELETE /vertical-apps/{slug} | Delete an app | admin
+
+@ Credentials and cloud: Provider credentials, stored encrypted.
+GET /cloud-credentials | List credentials
+POST /cloud-credentials | Create a credential | admin
+GET /cloud-credentials/id/{credentialId} | Get a credential
+PUT /cloud-credentials/id/{credentialId} | Update a credential | admin
+DELETE /cloud-credentials/id/{credentialId} | Delete a credential | admin
+GET /cloud-credentials/provider/{provider} | List the credentials of a provider
+POST /cloud-credentials/test | Test a credential | admin
+
+@ Credits: The prepaid balance used by SaaS runs.
+GET /credits/balance | Get the credit balance
+GET /credits/usage | List what runs consumed
+GET /credits/packs | List credit packs
+POST /credits/estimate | Estimate the credits of a run
+POST /credits/checkout | Buy a credit pack (returns a checkout URL) | admin
+
+@ Marketplace: Agent profiles and pipelines published by other organizations.
+GET /public/marketplace/agent-profiles | Browse published agent profiles | public
+GET /public/marketplace/agent-profiles/{id} | Get a published agent profile | public
+GET /public/marketplace/pipelines | Browse published pipelines | public
+GET /public/marketplace/pipelines/{id} | Get a published pipeline | public
+GET /public/marketplace/bundles | Browse published plugin bundles | public
+GET /agentic/marketplace/listings | List approved agent listings | developer
+POST /agentic/marketplace/listings | Publish a profile as a listing | developer
+GET /agentic/marketplace/listings/mine | List your listings | developer
+GET /agentic/marketplace/listings/{id} | Get a listing | developer
+POST /agentic/marketplace/listings/{id}/clone | Clone a listing into your organization | developer
+
+@ Analytics: Saved reports and sentiment views on collected text.
+GET /analytics/reports | List reports
+POST /analytics/reports | Save a report
+GET /analytics/reports/{id} | Get a report
+PUT /analytics/reports/{id} | Update a report
+DELETE /analytics/reports/{id} | Delete a report
+GET /sentiment/distribution | Sentiment label distribution
+GET /sentiment/timeseries | Sentiment over time
+GET /sentiment/entities/top | Most mentioned entities
+GET /sentiment/compare | Compare entities over time
+GET /sentiment/documents | List the analysed documents

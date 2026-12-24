@@ -1,8 +1,9 @@
 node_modules/
-dist/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+docs/public/scalar.js
 .DS_Store
 *.log
 .env
 .idea/
 .vscode/
-

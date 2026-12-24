@@ -95,27 +95,12 @@ spec:
                         echo "📦 Installazione dipendenze..."
                         sh 'npm ci'
                         
-                        echo "🔍 Validazione OpenAPI..."
-                        sh 'npm run lint || echo "⚠️ Lint warnings (continuing...)"'
-                        
-                        echo "🔨 Build documentazione con redocly..."
-                        echo "⚠️  Temporaneamente commentando sezione docs per build-docs (non supporta docs mode)..."
-                        sh '''
-                            # Salva backup e commenta sezione docs per build-docs
-                            sed -i.bak 's/^docs:/#docs:/' .redocly.yaml
-                            sed -i.bak 's/^  root:/#  root:/' .redocly.yaml
-                            sed -i.bak 's/^  sidebars:/#  sidebars:/' .redocly.yaml
-                            
-                            # Esegui build usando il path diretto al file OpenAPI
-                            npx redocly build-docs openapi.yaml -o redoc-static.html
-                            
-                            # Ripristina configurazione originale
-                            mv .redocly.yaml.bak .redocly.yaml
-                        '''
-                        
-                        echo "✅ Verifica file generato..."
-                        sh 'test -f redoc-static.html || (echo "❌ File redoc-static.html non trovato!" && exit 1)'
-                        sh 'ls -lh redoc-static.html'
+                        echo "🔍 Controllo dei contenuti (parita' EN/IT, YAML, testi vietati)..."
+                        sh 'npm run lint'
+
+                        echo "🔨 Build VitePress (i link rotti fermano la build)..."
+                        sh 'npm run build'
+                        sh 'test -f docs/.vitepress/dist/index.html'
                     }
                 }
             }
@@ -163,10 +148,10 @@ spec:
             steps {
                 container('kaniko') {
                     script {
-                        echo "🐳 Build e Push immagine Docker con Kaniko (modalità docs multipagina)..."
+                        echo "🐳 Build e Push immagine Docker con Kaniko (sito statico VitePress)..."
                         sh """
                             /kaniko/executor --context=\$(pwd) \\
-                                --dockerfile=Dockerfile.docs \\
+                                --dockerfile=Dockerfile \\
                                 --destination=${env.DOCKER_IMAGE}:${env.DOCKER_TAG} \\
                                 --destination=${env.DOCKER_IMAGE}:latest \\
                                 --cache=false
