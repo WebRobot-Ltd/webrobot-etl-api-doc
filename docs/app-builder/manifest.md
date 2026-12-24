@@ -1,6 +1,6 @@
 ---
-title: The manifest
-description: The structure of a VerticalApp manifest, the conventions every part of it follows, and how it is parsed and validated before an app is published.
+title: "The manifest"
+description: "The structure of a VerticalApp manifest, the conventions every part of it follows, and how it is parsed and validated before an app is published."
 ---
 
 # The manifest
@@ -65,7 +65,7 @@ number. See [Publishing](./publishing).
 | `auth` | Sign-in method, what visitors may open without signing in, roles. | [Sign-in and roles](./auth) |
 | `limits` | Rate limits and quotas per user (admins are exempt). | [Agents and automation](./agents), [Data](./data#limits-on-new-records) |
 | `agents` | The AI agents of the app, their goals, tools and memory. | [Agents and automation](./agents) |
-| `inputForm` | The form a user fills in to start a run of the main agent. | [Views](./views#new_run), [Data](./data#fields) |
+| `inputForm` | The form a user fills in to start a run of the main agent. | [Views](./views#new-run), [Data](./data#fields) |
 | `data` | Collections of records, data jobs, credentials users connect. | [Data](./data) |
 | `views` | The pages of the app. | [Views](./views) |
 | `schedules` | Agents or jobs that run on a timetable. | [Agents and automation](./agents) |

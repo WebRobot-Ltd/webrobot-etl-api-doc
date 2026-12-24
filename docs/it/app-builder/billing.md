@@ -1,6 +1,6 @@
 ---
-title: Pagamenti e crediti
-description: Come un’app addebita crediti ai suoi utenti, vende pacchetti e piani tramite Stripe, misura le esecuzioni a pagamento per uso e limita l’utilizzo.
+title: "Pagamenti e crediti"
+description: "Come un’app addebita crediti ai suoi utenti, vende pacchetti e piani tramite Stripe, misura le esecuzioni a pagamento per uso e limita l’utilizzo."
 ---
 
 # Pagamenti e crediti
@@ -48,7 +48,7 @@ I crediti vengono spesi da:
 
 | Cosa | Prezzo | Quando |
 |---|---|---|
-| Un’esecuzione dal modulo | `costs["agent:<key>"]`, altrimenti `costs.run` | Trattenuto all’avvio, liquidato alla fine. Vedi [Esecuzioni](#come-viene-addebitata-unesecuzione). |
+| Un’esecuzione dal modulo | `costs["agent:<key>"]`, altrimenti `costs.run` | Trattenuto all’avvio, liquidato alla fine. Vedi [Esecuzioni](#come-viene-addebitata-un-esecuzione). |
 | Un messaggio in chat | `costs["agent:<key>"]` (il numero, o il suo `estimate`) | Prelevato quando il messaggio viene inviato, restituito se non arriva una risposta. Non addebitato quando risponde il server di chat dell’organizzazione durante l’[orario di servizio](./agents#chat). |
 | Un’esecuzione di un’istanza di modello | il `cost.perRun` del modello | Prelevato all’avvio, restituito se l’esecuzione non produce un risultato. |
 | Un evento | il `charge` di un trigger | Una volta per evento. |

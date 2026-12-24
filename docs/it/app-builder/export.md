@@ -1,6 +1,6 @@
 ---
-title: Esportazione su GitHub e telefoni
-description: Esporta il codice di un'app pubblicata nel tuo repository GitHub, come web app Next.js e come app Android e iPhone costruite da GitHub Actions.
+title: "Esportazione su GitHub e telefoni"
+description: "Esporta il codice di un'app pubblicata nel tuo repository GitHub, come web app Next.js e come app Android e iPhone costruite da GitHub Actions."
 ---
 
 # Esportazione su GitHub e telefoni

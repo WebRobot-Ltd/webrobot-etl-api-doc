@@ -1,6 +1,6 @@
 ---
-title: App Builder
-description: Build a complete web app around AI agents from one manifest, design it in App Studio and publish it on its own address with no build step.
+title: "App Builder"
+description: "Build a complete web app around AI agents from one manifest, design it in App Studio and publish it on its own address with no build step."
 ---
 
 # App Builder

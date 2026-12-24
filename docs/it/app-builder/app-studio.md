@@ -1,6 +1,6 @@
 ---
-title: App Studio
-description: L'editor App Studio completo - il co-pilot, il confronto della proposta, il canvas, l'inspector, l'editor delle pagine, tutte le impostazioni, l'anteprima e l'elenco delle app.
+title: "App Studio"
+description: "L'editor App Studio completo - il co-pilot, il confronto della proposta, il canvas, l'inspector, l'editor delle pagine, tutte le impostazioni, l'anteprima e l'elenco delle app."
 ---
 
 # App Studio
@@ -345,4 +345,4 @@ Azioni:
 | **Delete** | Solo amministratori. Chiede conferma, poi smette subito di servire l'app e revoca la sua chiave. Gli agenti e le pipeline che ha creato restano nell'organizzazione. |
 
 Lo spostamento di un'app in un'altra organizzazione viene fatto dagli amministratori della piattaforma WebRobot. Vedi
-[Pubblicazione](./publishing#trasferire-unapp-a-unaltra-organizzazione).
+[Pubblicazione](./publishing#trasferire-un-app-a-un-altra-organizzazione).

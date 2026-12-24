@@ -23,6 +23,7 @@ const HIDE = {
   CloudCredential: /^(id|name|description|provider|apiKey|apiSecret|region|endpoint|model|enabled)$/, // kept, see below
   InferRequest: /^(baseUrl|appUserEmail)$/,
   QueryRequest: /^(retriever_id|top_k|project_name|index_name|pipeline_id)$/,
+  PrestoQueryRequest: /^(catalog|schema)$/,
   IndexRequest: /^(project_name|index_name|embedding_model)$/,
 }
 const KEEP_ONLY = new Set(['CloudCredential'])
@@ -111,6 +112,7 @@ for (const p of ['/manifest/validate', '/manifest/apply'])
   set('post', p, obj({ yaml: S('One or more manifest documents separated by ---') }, ['yaml'], { yaml: manifest }))
 set('post', '/datasets/upload-json', obj({ name: S('Dataset name'), filename: S('File name'), dataset_type: S('input'), content: S('CSV text'), content_base64: S('CSV as base64, instead of content') }, ['name'], { name: 'seed', filename: 'seed.csv', dataset_type: 'input', content: 'url\nhttps://books.toscrape.com/\n' }))
 set('post', '/llm-gateway/token', obj({ ttlHours: { type: 'integer', minimum: 1, maximum: 168, default: 24 } }, [], { ttlHours: 24 }))
+set('post', '/llm-gateway/deployments', obj({ model: S('Hugging Face id of an open-weight model'), gpu: S('Exact name of the GPU'), hours: { type: 'integer', minimum: 1, description: 'The machine is removed when the time is over' }, adapter: S('Adapter made by a fine-tuning, optional'), name: S('Name to call the adapter by, optional') }, ['model', 'gpu', 'hours'], { model: 'Qwen/Qwen3-0.6B', gpu: 'NVIDIA RTX A5000', hours: 2 }))
 set('post', '/auth/api-keys', obj({ label: S('Name of the key'), scopes: { type: 'array', items: { type: 'string' }, description: 'Limited to the scopes of the caller' }, expires_at: S('ISO 8601 expiry, optional') }, ['label'], { label: 'ci', scopes: ['read'] }))
 
 const spec = {

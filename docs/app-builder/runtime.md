@@ -1,6 +1,6 @@
 ---
-title: How the runtime serves an app
-description: How the shared runtime picks your app by its address, serves its pages and data, runs its agents and schedules, and keeps apps and users apart.
+title: "How the runtime serves an app"
+description: "How the shared runtime picks your app by its address, serves its pages and data, runs its agents and schedules, and keeps apps and users apart."
 ---
 
 # How the runtime serves an app

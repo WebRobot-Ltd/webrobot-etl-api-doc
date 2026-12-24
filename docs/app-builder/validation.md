@@ -1,6 +1,6 @@
 ---
-title: Validation errors and warnings
-description: Every error and warning the App Builder can report on a manifest, at publish and at export, with what it means and how to fix it.
+title: "Validation errors and warnings"
+description: "Every error and warning the App Builder can report on a manifest, at publish and at export, with what it means and how to fix it."
 ---
 
 # Validation errors and warnings

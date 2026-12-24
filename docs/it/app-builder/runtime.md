@@ -1,6 +1,6 @@
 ---
-title: Come il runtime serve un’app
-description: Come il runtime condiviso riconosce la tua app dal suo indirizzo, ne serve pagine e dati, esegue i suoi agenti e le sue pianificazioni, e tiene separate app e utenti.
+title: "Come il runtime serve un’app"
+description: "Come il runtime condiviso riconosce la tua app dal suo indirizzo, ne serve pagine e dati, esegue i suoi agenti e le sue pianificazioni, e tiene separate app e utenti."
 ---
 
 # Come il runtime serve un’app

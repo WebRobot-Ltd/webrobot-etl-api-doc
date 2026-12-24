@@ -1,6 +1,6 @@
 ---
-title: App Studio
-description: The App Studio editor in full - the co-pilot, the proposal diff, the canvas, the inspector, the page editor, all settings, the preview and the apps list.
+title: "App Studio"
+description: "The App Studio editor in full - the co-pilot, the proposal diff, the canvas, the inspector, the page editor, all settings, the preview and the apps list."
 ---
 
 # App Studio

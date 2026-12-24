@@ -1,6 +1,6 @@
 ---
-title: Export to GitHub and phones
-description: Export a published app's code to your GitHub repository, as a Next.js web app and as Android and iPhone apps built by GitHub Actions.
+title: "Export to GitHub and phones"
+description: "Export a published app's code to your GitHub repository, as a Next.js web app and as Android and iPhone apps built by GitHub Actions."
 ---
 
 # Export to GitHub and phones

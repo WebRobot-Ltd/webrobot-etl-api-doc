@@ -1,6 +1,6 @@
 ---
-title: Manifest reference
-description: Every property of the VerticalApp manifest: type, whether it is required, default, allowed values and what it does.
+title: "Manifest reference"
+description: "Every property of the VerticalApp manifest: type, whether it is required, default, allowed values and what it does."
 ---
 
 # Manifest reference

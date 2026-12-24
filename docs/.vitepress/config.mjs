@@ -129,7 +129,10 @@ export default defineConfig({
       ['meta', { property: 'og:image', content: `${SITE}/logo.png` }],
     ]
   },
-  markdown: { theme: { light: 'github-light', dark: 'github-dark' }, languageAlias: { env: 'bash' } },
+  markdown: {
+    theme: { light: 'github-light', dark: 'github-dark' }, // Pages use no raw HTML; placeholders such as <slug> in the text stay as written.
+    config: (md) => { md.set({ html: false }) },
+  },
   vite: { build: { chunkSizeWarningLimit: 6000 } },
   themeConfig: {
     logo: '/logo.png',

@@ -1,6 +1,6 @@
 ---
-title: Guida rapida
-description: Passa da una descrizione scritta a un'app online in App Studio, passo per passo, con quello che vedi sullo schermo a ogni passo.
+title: "Guida rapida"
+description: "Passa da una descrizione scritta a un'app online in App Studio, passo per passo, con quello che vedi sullo schermo a ogni passo."
 ---
 
 # Guida rapida

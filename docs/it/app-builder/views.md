@@ -1,6 +1,6 @@
 ---
-title: Viste e pagine
-description: Le pagine di un'app: ogni tipo di vista che il runtime visualizza, chi può aprirle, come si costruisce il menu, i blocchi delle pagine, i pulsanti dei record e le etichette in più lingue.
+title: "Viste e pagine"
+description: "Le pagine di un'app: ogni tipo di vista che il runtime visualizza, chi può aprirle, come si costruisce il menu, i blocchi delle pagine, i pulsanti dei record e le etichette in più lingue."
 ---
 
 # Viste e pagine
@@ -54,7 +54,7 @@ Un utente con accesso che non può aprire una vista riceve "not found". Un visit
 accedere, poi riportato alla vista.
 
 Gli amministratori seguono la stessa regola: non scavalcano i `roles`. Aggiungi il ruolo amministratore alle viste che
-gli servono. Vedi [Accesso e ruoli](./auth#gli-amministratori-dellapp).
+gli servono. Vedi [Accesso e ruoli](./auth#gli-amministratori-dell-app).
 
 Alcuni tipi richiedono comunque un utente con accesso, qualunque siano le impostazioni: `history`, `account` e un
 `form` non aperto ai visitatori mandano il visitatore ad accedere. Avviare un'esecuzione, usare la chat e prenotare
@@ -82,7 +82,7 @@ mostrate solo dentro un'altra pagina.
 | Tipo | Cos'è | Visualizzata |
 |---|---|---|
 | [`page`](#page) | Pagine di benvenuto e di contenuto costruite con blocchi | sì |
-| [`new_run`](#new_run) | Il modulo di esecuzione: avvia l'agente principale | sì |
+| [`new_run`](#new-run) | Il modulo di esecuzione: avvia l'agente principale | sì |
 | [`report`](#report-e-run) | Dove viene mostrata un'esecuzione terminata | tramite `/r/<id>` |
 | [`run`](#report-e-run) | Come `report` | tramite `/r/<id>` |
 | [`history`](#history) | Le esecuzioni dell'utente | sì |

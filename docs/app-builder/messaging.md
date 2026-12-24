@@ -1,6 +1,6 @@
 ---
-title: Messaging and egress
-description: The emails and push notifications an app sends, the channels it can answer on, and the external APIs its agents may call.
+title: "Messaging and egress"
+description: "The emails and push notifications an app sends, the channels it can answer on, and the external APIs its agents may call."
 ---
 
 # Messaging and egress

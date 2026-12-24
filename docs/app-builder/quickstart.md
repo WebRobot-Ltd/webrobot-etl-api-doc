@@ -1,6 +1,6 @@
 ---
-title: Quickstart
-description: Go from a written description to a live app in App Studio, step by step, with what you see on screen at each step.
+title: "Quickstart"
+description: "Go from a written description to a live app in App Studio, step by step, with what you see on screen at each step."
 ---
 
 # Quickstart

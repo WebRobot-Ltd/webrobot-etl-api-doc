@@ -1,6 +1,6 @@
 ---
-title: App Builder
-description: Costruisci una web app completa intorno ad agenti AI partendo da un solo manifest, progettala in App Studio e pubblicala su un indirizzo tutto suo, senza fase di build.
+title: "App Builder"
+description: "Costruisci una web app completa intorno ad agenti AI partendo da un solo manifest, progettala in App Studio e pubblicala su un indirizzo tutto suo, senza fase di build."
 ---
 
 # App Builder

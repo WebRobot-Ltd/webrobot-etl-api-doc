@@ -1,6 +1,6 @@
 ---
-title: Sign-in and roles
-description: How users sign in to an app with an email link or code, what visitors may open without signing in, and how roles decide what each user sees and does.
+title: "Sign-in and roles"
+description: "How users sign in to an app with an email link or code, what visitors may open without signing in, and how roles decide what each user sees and does."
 ---
 
 # Sign-in and roles

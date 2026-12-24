@@ -1,6 +1,6 @@
 ---
-title: Il manifest
-description: La struttura di un manifest VerticalApp, le convenzioni che ogni sua parte segue e come viene letto e validato prima che un'app sia pubblicata.
+title: "Il manifest"
+description: "La struttura di un manifest VerticalApp, le convenzioni che ogni sua parte segue e come viene letto e validato prima che un'app sia pubblicata."
 ---
 
 # Il manifest
@@ -66,7 +66,7 @@ Studio mostra il numero. Vedi [Pubblicazione](./publishing).
 | `auth` | Metodo di accesso, cosa i visitatori possono aprire senza accesso, ruoli. | [Accesso e ruoli](./auth) |
 | `limits` | Limiti di frequenza e quote per utente (gli amministratori ne sono esenti). | [Agenti e automazione](./agents), [Dati](./data#limiti-sui-nuovi-record) |
 | `agents` | Gli agenti AI dell'app, i loro obiettivi, strumenti e memoria. | [Agenti e automazione](./agents) |
-| `inputForm` | Il modulo che un utente compila per avviare un'esecuzione dell'agente principale. | [Viste](./views#new_run), [Dati](./data#campi) |
+| `inputForm` | Il modulo che un utente compila per avviare un'esecuzione dell'agente principale. | [Viste](./views#new-run), [Dati](./data#campi) |
 | `data` | Raccolte di record, job di dati, credenziali che gli utenti collegano. | [Dati](./data) |
 | `views` | Le pagine dell'app. | [Viste](./views) |
 | `schedules` | Agenti o job che girano secondo un calendario. | [Agenti e automazione](./agents) |

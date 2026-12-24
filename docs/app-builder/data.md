@@ -1,6 +1,6 @@
 ---
-title: Data
-description: Collections, fields and records in an app, who may read and write them, uploaded files, the admins' data page, CSV export, and data blocks that show rows on a page.
+title: "Data"
+description: "Collections, fields and records in an app, who may read and write them, uploaded files, the admins' data page, CSV export, and data blocks that show rows on a page."
 ---
 
 # Data

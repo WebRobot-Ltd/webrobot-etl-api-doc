@@ -26,7 +26,7 @@ I dati di connessione negli esempi sono segnaposto. I dati che leggi o scrivi de
 
 const render = (lang) => {
   const t = T[lang]
-  const out = [`---\ntitle: ${t.title}\ndescription: ${t.description}\noutline: [2, 3]\n---\n`, '<!-- Generated from data/stages.yaml: npm run stages -->\n', `# ${t.title}\n`, t.intro + '\n']
+  const out = [`---\ntitle: ${t.title}\ndescription: "${t.description}"\noutline: [2, 3]\n# Generated from data/stages.yaml: npm run stages\n---\n`, `# ${t.title}\n`, t.intro + '\n']
   for (const g of groups) {
     out.push(`## ${g.group[lang]}\n`)
     if (g.note) out.push(g.note[lang] + '\n')

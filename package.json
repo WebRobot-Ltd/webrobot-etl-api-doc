@@ -8,14 +8,14 @@
   "scripts": {
     "dev": "npm run assets && vitepress dev docs",
     "assets": "node -e \"fs.copyFileSync('node_modules/@scalar/api-reference/dist/browser/standalone.js','docs/public/scalar.js')\"",
-    "build": "npm run assets && npm run stages -- --check && vitepress build docs",
+    "build": "npm run assets && npm run stages -- --check && vitepress build docs && node scripts/check-anchors.mjs",
     "preview": "vitepress preview docs",
     "stages": "node scripts/gen-stages.mjs",
     "openapi": "node scripts/build-openapi.mjs",
     "lint": "node scripts/check-docs.mjs"
   },
   "devDependencies": {
-    "@scalar/api-reference": "^1.46.4",
+    "@scalar/api-reference": "^1.89.0",
     "vitepress": "^1.6.4",
     "vue": "^3.5.48",
     "yaml": "^2.9.1"

@@ -1,6 +1,6 @@
 ---
-title: Billing
-description: How an app charges its users in credits, sells packs and plans through Stripe, meters pay-per-use runs, and limits usage.
+title: "Billing"
+description: "How an app charges its users in credits, sells packs and plans through Stripe, meters pay-per-use runs, and limits usage."
 ---
 
 # Billing

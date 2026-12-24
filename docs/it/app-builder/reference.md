@@ -1,6 +1,6 @@
 ---
-title: Riferimento del manifest
-description: Ogni proprietà del manifest VerticalApp: tipo, obbligatorietà, valore predefinito, valori ammessi e funzione.
+title: "Riferimento del manifest"
+description: "Ogni proprietà del manifest VerticalApp: tipo, obbligatorietà, valore predefinito, valori ammessi e funzione."
 ---
 
 # Riferimento del manifest

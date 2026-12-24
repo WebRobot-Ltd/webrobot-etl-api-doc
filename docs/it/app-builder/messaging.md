@@ -1,6 +1,6 @@
 ---
-title: Messaggi ed egress
-description: Le email e le notifiche push che un’app invia, i canali su cui può rispondere e le API esterne che i suoi agenti possono chiamare.
+title: "Messaggi ed egress"
+description: "Le email e le notifiche push che un’app invia, i canali su cui può rispondere e le API esterne che i suoi agenti possono chiamare."
 ---
 
 # Messaggi ed egress

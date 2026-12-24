@@ -5719,13 +5719,44 @@
     "operationId": "serve",
     "parameters": [],
     "requestBody": {
+     "required": true,
      "content": {
       "application/json": {
        "schema": {
         "type": "object",
-        "additionalProperties": {
-         "type": "object"
+        "required": [
+         "model",
+         "gpu",
+         "hours"
+        ],
+        "properties": {
+         "model": {
+          "type": "string",
+          "description": "Hugging Face id of an open-weight model"
+         },
+         "gpu": {
+          "type": "string",
+          "description": "Exact name of the GPU"
+         },
+         "hours": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The machine is removed when the time is over"
+         },
+         "adapter": {
+          "type": "string",
+          "description": "Adapter made by a fine-tuning, optional"
+         },
+         "name": {
+          "type": "string",
+          "description": "Name to call the adapter by, optional"
+         }
         }
+       },
+       "example": {
+        "model": "Qwen/Qwen3-0.6B",
+        "gpu": "NVIDIA RTX A5000",
+        "hours": 2
        }
       }
      }
@@ -8009,12 +8040,6 @@
     "type": "object",
     "properties": {
      "sql": {
-      "type": "string"
-     },
-     "catalog": {
-      "type": "string"
-     },
-     "schema": {
       "type": "string"
      },
      "limit": {

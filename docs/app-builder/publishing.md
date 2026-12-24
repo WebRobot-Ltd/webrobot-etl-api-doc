@@ -1,6 +1,6 @@
 ---
-title: Publishing
-description: How drafts, the preview and published versions work, what Publish does step by step, addresses and custom domains, republishing and deleting an app.
+title: "Publishing"
+description: "How drafts, the preview and published versions work, what Publish does step by step, addresses and custom domains, republishing and deleting an app."
 ---
 
 # Publishing
@@ -84,6 +84,7 @@ spec:
               engine: agent_sdk
               model: claude-sonnet-5-5
               system_prompt: You write a pre-visit summary…
+---
 # published
 spec:
   agents:

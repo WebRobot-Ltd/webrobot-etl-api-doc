@@ -1,6 +1,6 @@
 ---
-title: Views
-description: The pages of an app — every view type the runtime renders, who can open each one, how the menu is built, page sections, record buttons and labels in several languages.
+title: "Views"
+description: "The pages of an app — every view type the runtime renders, who can open each one, how the menu is built, page sections, record buttons and labels in several languages."
 ---
 
 # Views
@@ -54,7 +54,7 @@ A signed-in user who cannot open a view gets "not found". A visitor who is not s
 to the view.
 
 Admins follow the same rule: they do not skip `roles`. Add the admin role to the views they need. See
-[Sign-in and roles](./auth#the-apps-admins).
+[Sign-in and roles](./auth#the-app-s-admins).
 
 Some types also need a signed-in user, whatever the settings: `history`, `account`, and a `form` that is not open to
 visitors send a visitor to sign in. Starting a run, chatting and booking ask for sign-in when the visitor acts.
@@ -81,7 +81,7 @@ inside another page.
 | Type | What it is | Rendered |
 |---|---|---|
 | [`page`](#page) | Landing and content pages built from sections | yes |
-| [`new_run`](#new_run) | The run form: start the main agent | yes |
+| [`new_run`](#new-run) | The run form: start the main agent | yes |
 | [`report`](#report-and-run) | Where a finished run is shown | through `/r/<id>` |
 | [`run`](#report-and-run) | Same as `report` | through `/r/<id>` |
 | [`history`](#history) | The user's runs | yes |

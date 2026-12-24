@@ -1,10 +1,9 @@
 ---
 title: Elenco degli stage
-description: Gli stage di una pipeline WebRobot: argomenti, significato e un esempio per ognuno.
+description: "Gli stage di una pipeline WebRobot: argomenti, significato e un esempio per ognuno."
 outline: [2, 3]
+# Generated from data/stages.yaml: npm run stages
 ---
-
-<!-- Generated from data/stages.yaml: npm run stages -->
 
 # Elenco degli stage
 
@@ -38,6 +37,26 @@ Argomenti: `url?`
 - stage: visit
   args:
     - $url
+```
+
+### fetch
+
+Apre una pagina in un browser ed esegue una lista di azioni prima dell'estrazione.
+
+Argomenti: `url, options?`
+
+```yaml
+- stage: fetch
+  args:
+    - https://shop.example/list
+    - actions:
+        - action: click
+          params:
+            selector: "#accept"
+        - action: wait_for_selector
+          params:
+            selector: .result
+            timeout: 10000
 ```
 
 ### resilientFetch
@@ -655,7 +674,7 @@ Argomenti: `options`
       database: shop
       dbtable: public.orders
       user: reader
-      password: ${DB_PASSWORD}
+      password: <password>
 ```
 
 ### load_mysql
@@ -671,7 +690,7 @@ Argomenti: `options`
       database: shop
       dbtable: orders
       user: reader
-      password: ${DB_PASSWORD}
+      password: <password>
 ```
 
 ### load_db
@@ -686,7 +705,7 @@ Argomenti: `options`
     - url: jdbc:postgresql://db.example.com:5432/shop
       dbtable: public.orders
       user: reader
-      password: ${DB_PASSWORD}
+      password: <password>
 ```
 
 ### load_mongodb
@@ -876,7 +895,7 @@ Argomenti: `options`
       database: shop
       dbtable: public.leads
       user: writer
-      password: ${DB_PASSWORD}
+      password: <password>
       mode: append
 ```
 
@@ -893,7 +912,7 @@ Argomenti: `options`
       database: shop
       dbtable: leads
       user: writer
-      password: ${DB_PASSWORD}
+      password: <password>
       mode: append
 ```
 
@@ -910,7 +929,7 @@ Argomenti: `options`
       database: shop
       dbtable: prices
       user: writer
-      password: ${DB_PASSWORD}
+      password: <password>
       key_columns: sku,shop
 ```
 
@@ -926,7 +945,7 @@ Argomenti: `options`
     - url: jdbc:postgresql://db.example.com:5432/shop
       dbtable: public.events
       user: writer
-      password: ${DB_PASSWORD}
+      password: <password>
 ```
 
 ### save_mongodb

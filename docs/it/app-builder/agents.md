@@ -1,6 +1,6 @@
 ---
-title: Agenti e automazione
-description: Come funzionano gli agenti di un’app, cosa possono raggiungere i loro strumenti, e come esecuzioni, chat, squadre, trigger, pianificazioni, modelli e approvazioni li avviano e li riprendono.
+title: "Agenti e automazione"
+description: "Come funzionano gli agenti di un’app, cosa possono raggiungere i loro strumenti, e come esecuzioni, chat, squadre, trigger, pianificazioni, modelli e approvazioni li avviano e li riprendono."
 ---
 
 # Agenti e automazione
@@ -23,12 +23,12 @@ Ogni voce di `spec.agents` è un agente. Ne serve almeno uno.
 | Campo | Cosa fa |
 |---|---|
 | `key` | Il nome dell’agente dentro l’app (lettere minuscole, cifre, `_`, `-`). Le altre parti del manifest puntano a questo nome. |
-| `role` | `main` (predefinito), `designer`, `setup`, `analyst`, `helper`, `scheduled`. Il modulo di esecuzione avvia un agente `main` (vedi [Scegliere l’agente di un’esecuzione](#scegliere-lagente-di-unesecuzione)). |
+| `role` | `main` (predefinito), `designer`, `setup`, `analyst`, `helper`, `scheduled`. Il modulo di esecuzione avvia un agente `main` (vedi [Scegliere l’agente di un’esecuzione](#scegliere-l-agente-di-un-esecuzione)). |
 | `description` | Cosa fa l’agente. È anche la descrizione del profilo alla pubblicazione, e compare nello strumento `ask_<agent>` che ricevono gli altri agenti. |
 | `profile` | Esattamente uno tra `ref` e `inline`. |
 | `goalTemplate` | Il compito che l’agente riceve. Vedi [Modelli di obiettivo](#modelli-di-obiettivo). |
 | `context` | Valori aggiuntivi risolti quando parte un’esecuzione. Vedi [Contesto](#contesto). |
-| `appTools` | Gli strumenti che l’app dà a questo agente. Vedi [Strumenti dell’app](#strumenti-dellapp). |
+| `appTools` | Gli strumenti che l’app dà a questo agente. Vedi [Strumenti dell’app](#strumenti-dell-app). |
 | `mcpServers` | Servizi esterni come server MCP (fino a 10), aggiunti all’agente alla pubblicazione. |
 | `delegates`, `awaits`, `memory` | Collegamenti ad altri agenti, ad approvazioni e alla memoria persistente. Generano strumenti. |
 | `writesTo` | Trasforma ogni esecuzione pianificata, avviata da trigger o da modello che termina in un record. |

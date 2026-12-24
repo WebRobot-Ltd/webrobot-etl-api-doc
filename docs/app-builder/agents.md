@@ -1,6 +1,6 @@
 ---
-title: Agents and automation
-description: How an app's agents work, what their tools can reach, and how runs, chats, teams, triggers, schedules, templates and approvals start and resume them.
+title: "Agents and automation"
+description: "How an app's agents work, what their tools can reach, and how runs, chats, teams, triggers, schedules, templates and approvals start and resume them."
 ---
 
 # Agents and automation

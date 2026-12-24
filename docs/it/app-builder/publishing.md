@@ -1,6 +1,6 @@
 ---
-title: Pubblicazione
-description: Come funzionano le bozze, l'anteprima e le versioni pubblicate, che cosa fa Publish passo per passo, indirizzi e domini personalizzati, ripubblicazione ed eliminazione di un'app.
+title: "Pubblicazione"
+description: "Come funzionano le bozze, l'anteprima e le versioni pubblicate, che cosa fa Publish passo per passo, indirizzi e domini personalizzati, ripubblicazione ed eliminazione di un'app."
 ---
 
 # Pubblicazione
@@ -87,6 +87,7 @@ spec:
               engine: agent_sdk
               model: claude-sonnet-5-5
               system_prompt: You write a pre-visit summary…
+---
 # versione pubblicata
 spec:
   agents:

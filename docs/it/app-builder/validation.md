@@ -1,6 +1,6 @@
 ---
-title: Errori e avvisi di validazione
-description: Ogni errore e avviso che l’App Builder può segnalare su un manifest, in pubblicazione e in esportazione, con il suo significato e come correggerlo.
+title: "Errori e avvisi di validazione"
+description: "Ogni errore e avviso che l’App Builder può segnalare su un manifest, in pubblicazione e in esportazione, con il suo significato e come correggerlo."
 ---
 
 # Errori e avvisi di validazione

@@ -1,6 +1,6 @@
 ---
-title: Dati
-description: Raccolte, campi e record di un'app, chi può leggerli e scriverli, i file caricati, la pagina dei dati degli amministratori, l'esportazione in CSV e i blocchi di dati che mostrano righe in una pagina.
+title: "Dati"
+description: "Raccolte, campi e record di un'app, chi può leggerli e scriverli, i file caricati, la pagina dei dati degli amministratori, l'esportazione in CSV e i blocchi di dati che mostrano righe in una pagina."
 ---
 
 # Dati
