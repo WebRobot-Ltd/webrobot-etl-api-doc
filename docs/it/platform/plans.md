@@ -48,9 +48,10 @@ Con [la tua chiave](./credentials#modelli) paghi il fornitore e per i token non 
 
 | Voce | Nostro costo | Come si misura |
 |---|---|---|
+| Esecuzione nel nostro cluster | 0,0475 € l'ora | Durata dell'esecuzione. |
 | Macchina | circa 0,11 € l'ora | Ogni ora iniziata della vita della macchina, dalla creazione all'eliminazione. |
 | Proxy residenziale | 1 $ per GB | Dati trasferiti. |
-| Storage | 0,0065 € per GB al mese | Dati conservati. |
+| Storage | 0,0065 € per GB al mese | Indicato nelle stime; oggi non viene addebitato. |
 
 Una macchina esiste da poco prima dell'esecuzione a poco dopo, e il fornitore fattura ore intere: molte esecuzioni brevissime costano più di una lunga.
 

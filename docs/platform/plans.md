@@ -48,9 +48,10 @@ With [your own key](./credentials#models) you pay the provider and no credits ar
 
 | Driver | Our cost | How it is measured |
 |---|---|---|
+| Run inside our cluster | €0.0475 per hour | Duration of the run. |
 | Machine | about €0.11 per hour | Every started hour of the machine's life, from its creation to its removal. |
 | Residential proxy | $1 per GB | Data transferred. |
-| Storage | €0.0065 per GB per month | Data kept. |
+| Storage | €0.0065 per GB per month | Shown in estimates; not charged today. |
 
 A machine exists a little before the run and a little after it, and the provider bills whole hours: many very short runs cost more than one longer run.
 
