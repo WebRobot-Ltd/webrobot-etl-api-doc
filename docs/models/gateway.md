@@ -46,14 +46,14 @@ Start a model on a rented GPU for a number of hours. This spends money: check th
 ```bash
 curl -s https://api.webrobot.eu/api/webrobot/api/llm-gateway/deployments \
   -H "X-API-Key: $WEBROBOT_KEY" -H "Content-Type: application/json" \
-  -d '{"model": "Qwen/Qwen3-0.6B", "gpu": "NVIDIA RTX A5000", "hours": 2}'
+  -d '{"model": "Qwen/Qwen3-0.6B", "runpodGpuType": "NVIDIA RTX A5000", "runpodHours": 2}'
 ```
 
 | Field | Meaning |
 |---|---|
 | `model` | The Hugging Face id of an open-weight model. |
-| `gpu` | The exact name of the GPU. |
-| `hours` | How long to keep it. The machine is removed when the time is over. |
+| `runpodGpuType` | The exact name of the GPU. |
+| `runpodHours` | How long to keep it (1 hour if you leave it out). The machine is removed when the time is over. |
 | `adapter`, `name` | The adapter made by a [fine-tuning](./fine-tuning), and the name to call it by. |
 
 `GET /webrobot/api/llm-gateway/deployments` shows whether the model is `ready`, when it stops and its cost per hour. Loading usually takes a few minutes. `DELETE …/deployments/{executionId}` stops it early.

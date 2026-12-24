@@ -46,14 +46,14 @@ Avvia un modello su una GPU a noleggio per un certo numero di ore. Questo compor
 ```bash
 curl -s https://api.webrobot.eu/api/webrobot/api/llm-gateway/deployments \
   -H "X-API-Key: $WEBROBOT_KEY" -H "Content-Type: application/json" \
-  -d '{"model": "Qwen/Qwen3-0.6B", "gpu": "NVIDIA RTX A5000", "hours": 2}'
+  -d '{"model": "Qwen/Qwen3-0.6B", "runpodGpuType": "NVIDIA RTX A5000", "runpodHours": 2}'
 ```
 
 | Campo | Significato |
 |---|---|
 | `model` | L'id Hugging Face di un modello a pesi aperti. |
-| `gpu` | Il nome esatto della GPU. |
-| `hours` | Per quanto tenerlo. Allo scadere la macchina viene eliminata. |
+| `runpodGpuType` | Il nome esatto della GPU. |
+| `runpodHours` | Per quanto tenerlo (1 ora se non lo indichi). Allo scadere la macchina viene eliminata. |
 | `adapter`, `name` | L'adattatore prodotto da un [fine-tuning](./fine-tuning), e il nome con cui chiamarlo. |
 
 `GET /webrobot/api/llm-gateway/deployments` mostra se il modello è pronto (`ready`), quando si ferma e il costo orario. Il caricamento richiede di solito qualche minuto. `DELETE …/deployments/{executionId}` lo ferma prima.

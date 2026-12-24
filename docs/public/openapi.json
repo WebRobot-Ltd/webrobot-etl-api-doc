@@ -5726,21 +5726,20 @@
         "type": "object",
         "required": [
          "model",
-         "gpu",
-         "hours"
+         "runpodGpuType"
         ],
         "properties": {
          "model": {
           "type": "string",
           "description": "Hugging Face id of an open-weight model"
          },
-         "gpu": {
+         "runpodGpuType": {
           "type": "string",
           "description": "Exact name of the GPU"
          },
-         "hours": {
-          "type": "integer",
-          "minimum": 1,
+         "runpodHours": {
+          "type": "number",
+          "default": 1,
           "description": "The machine is removed when the time is over"
          },
          "adapter": {
@@ -5755,8 +5754,8 @@
        },
        "example": {
         "model": "Qwen/Qwen3-0.6B",
-        "gpu": "NVIDIA RTX A5000",
-        "hours": 2
+        "runpodGpuType": "NVIDIA RTX A5000",
+        "runpodHours": 2
        }
       }
      }
