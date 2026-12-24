@@ -12,6 +12,7 @@ The console, the API and the features are the same in every mode. What changes i
 | Machines for runs | Ours, created for the run and then removed | Created in **your** cloud account, then removed |
 | You pay WebRobot | The plan, plus usage in credits | The plan |
 | You pay the provider | Nothing | Machines, directly, at its price |
+| Storage for results | Ours, paid in credits for the space used | **Your** object storage |
 | Mark-up on usage | 30% on our cost | None |
 | Where the processing happens | Our cloud, in the European Union | The account and region you choose |
 | Plans | Starter, Growth, Pro, Managed Kubernetes | Growth, Pro, Managed Kubernetes |
@@ -25,6 +26,23 @@ The console, the API and the features are the same in every mode. What changes i
 From then on `execute` needs nothing special: the machines are created, do the work and are removed. Allow a few minutes at the start of each run. Your provider's invoice shows them.
 
 The number of machines at a time depends on the [plan](./plans).
+
+### Storage for results
+
+With BYOC the results can stay in your own account. We recommend **Hetzner Object Storage**: same account and project as the machines, one invoice. The API token for machines does not open it: it needs S3 keys, created in the same project under **Security › S3 Credentials**.
+
+1. Create a private bucket and a pair of S3 keys ([step by step](https://www.webrobot.eu/byoc/hetzner-token#storage)).
+2. Save them in **Infrastructure › Cloud Credentials** as **Hetzner Object Storage**, with the address of the location as endpoint.
+3. Name them in the pipeline output:
+
+```yaml
+output:
+  path: s3a://my-bucket/results
+  storage_type: HETZNER_OBJ
+  cloud_credential_id: 123
+```
+
+Without this, results are kept on our storage. The other S3-compatible services in the list work the same way.
 
 ## Dedicated clusters
 

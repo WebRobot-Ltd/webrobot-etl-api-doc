@@ -12,6 +12,7 @@ Console, API e funzioni sono le stesse in ogni modalità. Cambia dove stanno le 
 | Macchine per le esecuzioni | Nostre, create per l'esecuzione e poi eliminate | Create nel **tuo** account cloud, poi eliminate |
 | Paghi a WebRobot | Il piano, più il consumo in crediti | Il piano |
 | Paghi al fornitore | Niente | Le macchine, direttamente, al suo prezzo |
+| Archivio dei risultati | Nostro, pagato in crediti per lo spazio occupato | Il **tuo** object storage |
 | Ricarico sul consumo | 30% sul nostro costo | Nessuno |
 | Dove avviene l'elaborazione | Sul nostro cloud, nell'Unione Europea | Nell'account e nella regione che scegli |
 | Piani | Starter, Growth, Pro, Kubernetes gestito | Growth, Pro, Kubernetes gestito |
@@ -25,6 +26,23 @@ Console, API e funzioni sono le stesse in ogni modalità. Cambia dove stanno le 
 Da quel momento `execute` non richiede altro: le macchine si creano, fanno il lavoro e si eliminano. Metti in conto qualche minuto all'inizio di ogni esecuzione. Le trovi nella fattura del tuo fornitore.
 
 Il numero di macchine contemporanee dipende dal [piano](./plans).
+
+### Archivio dei risultati
+
+Con il BYOC i risultati possono restare nel tuo account. Consigliamo **Hetzner Object Storage**: stesso account e stesso progetto delle macchine, una sola fattura. Il token API delle macchine non lo apre: servono le chiavi S3, da creare nello stesso progetto in **Security › S3 Credentials**.
+
+1. Crea un bucket privato e una coppia di chiavi S3 ([passo per passo](https://www.webrobot.eu/it/byoc/hetzner-token#storage)).
+2. Salvale in **Infrastructure › Cloud Credentials** come **Hetzner Object Storage**, con l'indirizzo della sede come endpoint.
+3. Indicale nell'output della pipeline:
+
+```yaml
+output:
+  path: s3a://my-bucket/results
+  storage_type: HETZNER_OBJ
+  cloud_credential_id: 123
+```
+
+Senza questa indicazione i risultati restano sul nostro archivio. Funziona allo stesso modo con gli altri servizi compatibili S3 dell'elenco.
 
 ## Cluster dedicati
 
