@@ -48,6 +48,23 @@ output:
 
 Se non scegli un bucket, i risultati restano sul nostro archivio e lo spazio si [paga in crediti](./plans), misurato una volta al giorno. Funziona allo stesso modo con gli altri servizi compatibili S3 dell'elenco.
 
+### Taglia delle macchine
+
+Le macchine di pipeline e agenti hanno tre taglie, sia con il BYOC sia sul nostro cloud:
+
+| Taglia | Core | Memoria | Prezzo all'ora, circa |
+|---|---|---|---|
+| `small` | 4 | 8 GB | 0,06 € |
+| `standard` (predefinita) | 8 | 16 GB | 0,11 € |
+| `large` | 12 | 24 GB | 0,16 € |
+
+- **Per l'organizzazione**: un amministratore sceglie la taglia predefinita nella console, oppure con `PUT /webrobot/api/organizations/{id}/byoc-soft` e `{"vm_size": "small"}`.
+- **Per una singola esecuzione**: sceglila nella finestra di avvio, oppure invia `"vmSize": "large"` nel corpo di `execute` o dell'avvio dell'agente.
+
+Una pipeline avviata da un agente usa la taglia dell'esecuzione di quell'agente, se non ne indica una propria. `GET /webrobot/api/credits/vm-sizes` restituisce le taglie con i prezzi correnti, in euro e in crediti.
+
+`small` va bene per i lavori leggeri. Se un'esecuzione si ferma per mancanza di memoria, usa `standard`. Se un'altra tua esecuzione sta usando macchine più piccole, quella che ne chiede di più grandi viene rifiutata con codice 409: attendi che la prima finisca.
+
 ### Macchine che restano accese
 
 Le macchine di pipeline e agenti si eliminano a fine lavoro. Queste invece restano accese finché non le togli tu, e il fornitore te le fattura per tutto il tempo:

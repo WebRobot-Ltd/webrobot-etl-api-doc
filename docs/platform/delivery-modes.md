@@ -48,6 +48,23 @@ output:
 
 If you do not choose a bucket, results are kept on our storage and the space is [paid in credits](./plans), measured once a day. The other S3-compatible services in the list work the same way.
 
+### Size of the machines
+
+The machines of pipelines and agents come in three sizes, with BYOC and on our cloud alike:
+
+| Size | Cores | Memory | Price per hour, about |
+|---|---|---|---|
+| `small` | 4 | 8 GB | €0.06 |
+| `standard` (default) | 8 | 16 GB | €0.11 |
+| `large` | 12 | 24 GB | €0.16 |
+
+- **For the organization**: an admin chooses the default in the console, or with `PUT /webrobot/api/organizations/{id}/byoc-soft` and `{"vm_size": "small"}`.
+- **For one run**: choose it in the run window, or send `"vmSize": "large"` in the body of `execute` or of the agent start.
+
+A pipeline started by an agent uses the size of that agent's run unless it names its own. `GET /webrobot/api/credits/vm-sizes` returns the sizes with current prices, in euro and in credits.
+
+`small` suits light runs. If a run stops for lack of memory, use `standard`. If another run of yours is using smaller machines, a run that asks for bigger ones is refused with code 409: wait for the first one to finish.
+
 ### Machines that stay on
 
 The machines of pipelines and agents are deleted when the work ends. These stay on until you remove them, and your provider bills them the whole time:
