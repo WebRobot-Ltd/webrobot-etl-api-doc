@@ -9,6 +9,8 @@ Fine-tuning teaches an open-weight model a narrow task from your examples: class
 
 The platform does the whole chain: it runs the pipeline if needed, turns rows into examples, trains on a rented GPU, and compares the trained model with the original.
 
+In the console, **Models → New fine-tuning** is a wizard in six steps: model, data, examples, training, GPU with its cost per hour, review. The wizard trains language models (full, LoRA, QLoRA); images, music and embeddings are in progress there. The same plan can be written as a manifest.
+
 ## The manifest
 
 ```yaml
@@ -41,6 +43,7 @@ spec:
 | Key | Meaning |
 |---|---|
 | `data.job` or `data.dataset` | Where the rows come from. `run` is `auto` (run the job only if it has no output), `always` or `never`. |
+| `data` files | Pipeline outputs, or a dataset you uploaded as Parquet, CSV, TSV, JSON or JSONL. |
 | `examples.prompt`, `examples.response` | One example per row. Words in braces are columns of the dataset. |
 | `examples.teacher` | In place of `response`: a model writes the answers, with `model` and `instruction`. |
 | `examples.validation` | The share of examples kept for the evaluation. |
@@ -52,6 +55,19 @@ spec:
 ::: warning Check the licence and the terms
 Use a base model whose licence allows your use, and training data you have the right to use. Some providers forbid training other models on the output of theirs: check before you choose a `teacher`.
 :::
+
+## Who pays the GPU
+
+- **Plans with credits**: coming soon. The GPU will be ours, with nothing to connect, and its time charged in credits.
+- **BYOC plans**: the GPU runs in your own RunPod account, which bills you directly.
+
+To connect RunPod:
+
+1. Create an account at RunPod and add credit under **Billing**. Without a balance no GPU starts.
+2. Under [Credentials → API Keys](https://console.runpod.io/user/credentials) create a key with permission **All**.
+3. In the console open **Cloud Credentials**, choose RunPod and paste the key in **API Key**. Leave the other fields empty.
+
+In a manifest, name the key with `compute.credential`, the id shown in Cloud Credentials.
 
 ## Steps
 

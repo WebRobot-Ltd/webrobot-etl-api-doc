@@ -9,6 +9,8 @@ Il fine-tuning insegna a un modello a pesi aperti un compito preciso a partire d
 
 La piattaforma esegue tutta la catena: lancia la pipeline se serve, trasforma le righe in esempi, addestra su una GPU a noleggio e confronta il modello addestrato con l'originale.
 
+Nella console, **Models → New fine-tuning** è un wizard in sei passi: modello, dati, esempi, addestramento, GPU con il costo orario, riepilogo. Il wizard addestra modelli linguistici (completo, LoRA, QLoRA); immagini, musica ed embedding lì sono in lavorazione. Lo stesso piano si può scrivere come manifest.
+
 ## Il manifest
 
 ```yaml
@@ -41,6 +43,7 @@ spec:
 | Chiave | Significato |
 |---|---|
 | `data.job` o `data.dataset` | Da dove vengono le righe. `run` è `auto` (esegue il job solo se non ha un output), `always` o `never`. |
+| File di `data` | L'uscita di una pipeline, oppure un dataset caricato in Parquet, CSV, TSV, JSON o JSONL. |
 | `examples.prompt`, `examples.response` | Un esempio per riga. Le parole fra graffe sono colonne del dataset. |
 | `examples.teacher` | Al posto di `response`: le risposte le scrive un modello, con `model` e `instruction`. |
 | `examples.validation` | La quota di esempi tenuta da parte per la valutazione. |
@@ -52,6 +55,19 @@ spec:
 ::: warning Controlla licenza e condizioni
 Usa un modello di base la cui licenza permetta il tuo uso, e dati di addestramento che hai il diritto di usare. Alcuni fornitori vietano di addestrare altri modelli sulle risposte dei propri: controlla prima di scegliere un `teacher`.
 :::
+
+## Chi paga la GPU
+
+- **Piani a crediti**: in arrivo. La GPU sarà nostra, senza nulla da collegare, e il suo tempo sarà scalato in crediti.
+- **Piani BYOC**: la GPU gira nel tuo account RunPod, che ti fattura direttamente.
+
+Per collegare RunPod:
+
+1. Crea un account su RunPod e aggiungi credito in **Billing**. Senza saldo le GPU non partono.
+2. In [Credentials → API Keys](https://console.runpod.io/user/credentials) crea una chiave con permesso **All**.
+3. Nella console apri **Cloud Credentials**, scegli RunPod e incolla la chiave in **API Key**. Lascia vuoti gli altri campi.
+
+In un manifest indica la chiave con `compute.credential`, cioè l'id mostrato in Cloud Credentials.
 
 ## I passi
 
