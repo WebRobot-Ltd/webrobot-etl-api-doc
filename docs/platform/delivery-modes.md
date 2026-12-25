@@ -48,6 +48,27 @@ output:
 
 If you do not choose a bucket, results are kept on our storage and the space is [paid in credits](./plans), measured once a day. The other S3-compatible services in the list work the same way.
 
+### Machines that stay on
+
+The machines of pipelines and agents are deleted when the work ends. These stay on until you remove them, and your provider bills them the whole time:
+
+| | Which machines | How to turn them off |
+|---|---|---|
+| Dedicated chat (**AI Agent setup**) | One, or more if you choose | **Destroy** on the same page |
+| Systems published with App Hosting | The ones you draw in the system | **Delete cluster** in the **Publish** tab |
+
+For the chat we take the cheapest suitable machine on sale at that moment; the page shows its type and price before you start it. The chat of apps made with App Builder uses a machine only during the service hours.
+
+### Private images in App Hosting
+
+Public images need nothing. For private ones we recommend **GitHub Packages**:
+
+1. Push the image to `ghcr.io/your-user/your-app:1.0`.
+2. On GitHub create a *personal access token (classic)* with only the `read:packages` permission. *Fine-grained* tokens do not work with GitHub Packages.
+3. In **App Hosting › Publish** press **GitHub Packages**, enter user and token and press **Test login**.
+
+Docker Hub, GitLab or another registry can be connected too. User and token are saved only as a secret in your own cluster, never in the manifest. When a token expires, publish again with the new one.
+
 ## Dedicated clusters
 
 **Managed Kubernetes** gives your organization its own cluster on a managed Kubernetes service, with at least three nodes, on our cloud or on yours.
