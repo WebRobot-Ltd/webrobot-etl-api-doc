@@ -12,14 +12,16 @@ You pay a monthly plan. On SaaS you also pay for what your runs use, in prepaid 
 | Plan | Price per month | Mode | What it is for |
 |---|---|---|---|
 | Starter | €9 | SaaS | The whole platform with up to 5 machines at a time. |
-| Growth | €99 | SaaS or BYOC | Up to 10 machines at a time, agents that work in the background, email support. |
-| Pro | €299 | SaaS or BYOC | Up to 25 machines at a time, teams of agents, Python extensions and plugins, support in business hours. |
+| Growth | €99 | SaaS or BYOC | Up to 10 machines at a time, agents that work in the background. |
+| Pro | €299 | SaaS or BYOC | Up to 25 machines at a time, teams of agents, Python extensions and plugins. |
 | App Hosting | €19 | Your cloud account | [Host your own applications](./app-hosting). |
 | App Hosting Plus | €79 | Your cloud account | The same, for larger systems. |
 | Managed Kubernetes, SaaS | €199 per node | SaaS | A dedicated cluster on our cloud. The nodes are charged at cost plus 30%. |
 | Managed Kubernetes, BYOC | €149 per node | BYOC | A dedicated cluster in your cloud account. You pay the nodes to your provider. |
 
 Starter, Growth and Pro are bought in the console, under **Billing › Pricing**. App Hosting and Managed Kubernetes are activated [on request](https://www.webrobot.eu/contact). BYOC Hard, on your own servers, has no public price.
+
+The platform and its prices are self-service: on every plan, support is given by the AI assistant in the console. If you want someone to work on your case, [book a call](https://rogergiuffre.com/en#book) for a targeted consultancy, priced separately.
 
 ## Credits
 
