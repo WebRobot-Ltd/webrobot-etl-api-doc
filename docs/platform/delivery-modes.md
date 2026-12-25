@@ -12,8 +12,8 @@ The console, the API and the features are the same in every mode. What changes i
 | Machines for runs | Ours, created for the run and then removed | Created in **your** cloud account, then removed |
 | You pay WebRobot | The plan, plus usage in credits | The plan |
 | You pay the provider | Nothing | Machines, directly, at its price |
-| Storage for results | Ours, paid in credits for the space used | **Your** object storage |
-| Mark-up on usage | 30% on our cost | None |
+| Storage for results | Ours, paid in credits for the space used | **Your** object storage, or ours paid in credits |
+| Mark-up on usage | 30% on our cost | None on your machines |
 | Where the processing happens | Our cloud, in the European Union | The account and region you choose |
 | Plans | Starter, Growth, Pro, Managed Kubernetes | Growth, Pro, Managed Kubernetes |
 
@@ -33,7 +33,11 @@ With BYOC the results can stay in your own account. We recommend **Hetzner Objec
 
 1. Create a private bucket and a pair of S3 keys ([step by step](https://www.webrobot.eu/byoc/hetzner-token#storage)).
 2. Save them in **Infrastructure › Cloud Credentials** as **Hetzner Object Storage**, with the address of the location as endpoint.
-3. Name them in the pipeline output:
+3. On the same page, under **Where the results are stored**, choose the key and write the bucket name. We write, read and delete a small test file before saving.
+
+From then on every run saves its results there, and you can query them as usual. Files you upload yourself are kept on our storage.
+
+A single pipeline can use another bucket of yours by naming it in its output:
 
 ```yaml
 output:
@@ -42,7 +46,7 @@ output:
   cloud_credential_id: 123
 ```
 
-Without this, results are kept on our storage. The other S3-compatible services in the list work the same way.
+If you do not choose a bucket, results are kept on our storage and the space is [paid in credits](./plans), measured once a day. The other S3-compatible services in the list work the same way.
 
 ## Dedicated clusters
 

@@ -12,8 +12,8 @@ Console, API e funzioni sono le stesse in ogni modalità. Cambia dove stanno le 
 | Macchine per le esecuzioni | Nostre, create per l'esecuzione e poi eliminate | Create nel **tuo** account cloud, poi eliminate |
 | Paghi a WebRobot | Il piano, più il consumo in crediti | Il piano |
 | Paghi al fornitore | Niente | Le macchine, direttamente, al suo prezzo |
-| Archivio dei risultati | Nostro, pagato in crediti per lo spazio occupato | Il **tuo** object storage |
-| Ricarico sul consumo | 30% sul nostro costo | Nessuno |
+| Archivio dei risultati | Nostro, pagato in crediti per lo spazio occupato | Il **tuo** object storage, o il nostro pagato in crediti |
+| Ricarico sul consumo | 30% sul nostro costo | Nessuno sulle tue macchine |
 | Dove avviene l'elaborazione | Sul nostro cloud, nell'Unione Europea | Nell'account e nella regione che scegli |
 | Piani | Starter, Growth, Pro, Kubernetes gestito | Growth, Pro, Kubernetes gestito |
 
@@ -33,7 +33,11 @@ Con il BYOC i risultati possono restare nel tuo account. Consigliamo **Hetzner O
 
 1. Crea un bucket privato e una coppia di chiavi S3 ([passo per passo](https://www.webrobot.eu/it/byoc/hetzner-token#storage)).
 2. Salvale in **Infrastructure › Cloud Credentials** come **Hetzner Object Storage**, con l'indirizzo della sede come endpoint.
-3. Indicale nell'output della pipeline:
+3. Nella stessa pagina, sotto **Where the results are stored**, scegli la chiave e scrivi il nome del bucket. Prima di salvare scriviamo, leggiamo e cancelliamo un piccolo file di prova.
+
+Da quel momento ogni esecuzione salva lì i risultati, e li interroghi come sempre. I file che carichi tu restano sul nostro archivio.
+
+Una singola pipeline può usare un altro tuo bucket indicandolo nel suo output:
 
 ```yaml
 output:
@@ -42,7 +46,7 @@ output:
   cloud_credential_id: 123
 ```
 
-Senza questa indicazione i risultati restano sul nostro archivio. Funziona allo stesso modo con gli altri servizi compatibili S3 dell'elenco.
+Se non scegli un bucket, i risultati restano sul nostro archivio e lo spazio si [paga in crediti](./plans), misurato una volta al giorno. Funziona allo stesso modo con gli altri servizi compatibili S3 dell'elenco.
 
 ## Cluster dedicati
 
